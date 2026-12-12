@@ -10,9 +10,10 @@ test("docs load, link to app, search works, pages fit portrait", async ({
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto("./docs/");
 	await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-	await expect(
-		page.locator(`a[href="${new URL(baseURL ?? "").pathname}"]`).first(),
-	).toBeAttached();
+	await expect(page.locator(".guide-heading a")).toHaveAttribute(
+		"href",
+		new URL(baseURL ?? "").pathname,
+	);
 	const index = await page.request.get("./docs/api/search");
 	expect(index.ok()).toBe(true);
 	expect(await index.text()).toContain("Moblin");

@@ -12,6 +12,10 @@ test("compact editor keeps its header on one row and steppers have visible keybo
 	expect(
 		Math.abs(logo.y + logo.height / 2 - settings.y - settings.height / 2),
 	).toBeLessThan(1);
+	const editor = await page.locator("#editor").boundingBox();
+	const startButton = await page.locator("#start-reading").boundingBox();
+	if (!editor || !startButton) throw new Error("Compact editor missing");
+	expect(editor.y + editor.height).toBeLessThanOrEqual(startButton.y);
 	await page.keyboard.press("Tab");
 	for (const selector of [
 		'#editor [data-adjust="wpm"][data-direction="-1"]',
@@ -186,8 +190,10 @@ test("copy script link is reachable before filename fields in a compact export d
 	await page.locator("#copy-script-link").click();
 	await expect(page.locator("#script-link")).toBeVisible();
 	await expect(page.locator("#script-link-hint")).toBeVisible();
+	await page.locator("#export-filename").focus();
 	await page.getByRole("button", { name: "Done", exact: true }).click();
 	await page.locator("#export").click();
+	await expect(page.locator("#copy-script-link")).toBeInViewport({ ratio: 1 });
 	await expect(page.locator("#script-link-hint")).toBeHidden();
 });
 

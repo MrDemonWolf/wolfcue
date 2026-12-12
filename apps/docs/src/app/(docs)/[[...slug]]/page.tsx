@@ -22,7 +22,10 @@ export default async function Page(props: PageProps<"/[[...slug]]">) {
 			// The site footer follows the previous and next page links.
 			footer={{ children: <SiteFooter commit={commit} /> }}
 		>
-			<DocsTitle>{page.data.title}</DocsTitle>
+			<div className="guide-heading">
+				<DocsTitle>{page.data.title}</DocsTitle>
+				<a href={`${SITE_BASE}/`}>Open teleprompter</a>
+			</div>
 			<DocsDescription className="mb-6">
 				{page.data.description}
 			</DocsDescription>

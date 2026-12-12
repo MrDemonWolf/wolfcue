@@ -13,7 +13,7 @@ test("app metadata is crawlable, base-aware, and unchanged by private script lin
 	const { siteUrl } = siteConfig();
 	const title = "WolfCue | Free Browser Teleprompter for Moblin";
 	const description =
-		"Free browser teleprompter for Moblin on iPhone. Paste a script, set your pace, and read with auto-scroll. No account or script uploads.";
+		"Use WolfCue as a free browser teleprompter for Moblin on iPhone. Paste your script, set a reading speed or target time, and auto-scroll without an account.";
 	const image = `${siteUrl}og-v2.png`;
 	const response = await page.goto("./");
 	expect(response?.ok()).toBe(true);
@@ -22,7 +22,7 @@ test("app metadata is crawlable, base-aware, and unchanged by private script lin
 	expect(html).toContain(`href="${siteUrl}"`);
 	expect(html).toContain(`content="${image}"`);
 	await expect(page.locator("h1")).toHaveCount(1);
-	await expect(page.locator("h1")).toContainText("teleprompter");
+	await expect(page.locator("h1")).toHaveText("Free teleprompter for Moblin");
 	await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 
 	const script =
@@ -32,6 +32,16 @@ test("app metadata is crawlable, base-aware, and unchanged by private script lin
 	);
 	await expect(page.locator("#script")).toHaveValue(script);
 	expect(new URL(page.url()).hash).toBe("");
+	const schema = await page
+		.locator('script[type="application/ld+json"]')
+		.textContent();
+	expect(schema).not.toContain(script);
+	expect(JSON.parse(schema ?? "")).toMatchObject({
+		"@type": "WebApplication",
+		url: siteUrl,
+		description,
+		offers: { price: "0" },
+	});
 	await expect(page).toHaveTitle(title);
 	await expect(page.locator('meta[name="description"]')).toHaveAttribute(
 		"content",

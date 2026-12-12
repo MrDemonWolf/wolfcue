@@ -52,6 +52,39 @@ h3 {
 	outline: 3px solid var(--color-fd-ring);
 	outline-offset: 3px;
 }
+.guide-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	margin-bottom: 0.75rem;
+}
+.guide-heading h1 {
+	margin: 0;
+	text-wrap: balance;
+}
+.guide-heading a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--color-fd-accent-foreground);
+	text-underline-offset: 0.25em;
+	text-decoration: underline;
+}
+.prose :is(h2, h3) {
+	scroll-margin-top: 7rem;
+	text-wrap: balance;
+}
+@media (max-width: 480px) {
+	.guide-heading h1 {
+		font-size: 1.5rem;
+		line-height: 1.2;
+	}
+}
+
 /* Site footer under the previous and next links: one divider, compact rows. */
 .docs-footer {
 	margin-top: 1.5rem;

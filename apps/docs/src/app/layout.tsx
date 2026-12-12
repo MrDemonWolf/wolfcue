@@ -6,7 +6,7 @@ import "@fontsource-variable/montserrat";
 import "./global.css";
 
 const description =
-	"Read and manage scripts in WolfCue, a local-first browser teleprompter for Moblin's private browser.";
+	"Browser teleprompter for Moblin with auto-scroll, adjustable pace, script links, and no accounts or uploads.";
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	title: { default: "WolfCue Docs", template: "%s | WolfCue" },

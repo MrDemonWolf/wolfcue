@@ -87,8 +87,10 @@ let lastSaveStatus = store.status;
 /** Visible save state; only a new failure is announced, through #file-status. */
 function updateSaveStatus() {
 	const status = store.status;
+	const saveStatus = byId("save-status");
+	saveStatus.dataset.state = status;
 	writeText(
-		byId("save-status"),
+		saveStatus,
 		status === "saved"
 			? "Saved on this device"
 			: status === "pending"
@@ -482,6 +484,7 @@ function openExport() {
 	byId("share-file").hidden = !shareSupported;
 	prepareScriptLink();
 	exportDialog.showModal();
+	exportDialog.querySelector(".dialog-body")?.scrollTo(0, 0);
 }
 byId("export").addEventListener("click", openExport);
 /** Keep an edited export name for this session; the dated default stays current. */

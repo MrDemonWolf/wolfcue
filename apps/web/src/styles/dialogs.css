@@ -33,6 +33,11 @@ body:has(dialog[open]) {
 	align-items: center;
 	gap: 12px;
 }
+.dialog-heading button {
+	color: var(--brand-text);
+	background: var(--tint);
+	border-color: var(--line);
+}
 .dialog-heading h2 {
 	margin: 0;
 	font-size: 22px;
@@ -116,7 +121,7 @@ summary {
 }
 .settings-links {
 	display: flex;
-	gap: 18px;
+	gap: 0 18px;
 	flex-wrap: wrap;
 	margin: 6px 0 4px;
 	font-size: 13px;
@@ -132,6 +137,7 @@ summary {
 	flex-wrap: wrap;
 	gap: 10px;
 	margin-top: 20px;
+	justify-content: flex-end;
 }
 /* Export: one main action for Moblin, then backup options with their file name. */
 .export-section + .export-section {
@@ -172,8 +178,9 @@ summary {
 	position: sticky;
 	top: 0;
 	z-index: 1;
-	background: var(--surface);
-	padding-block: 4px;
+	background: var(--tint);
+	padding: 8px 10px;
+	border-radius: 8px;
 	margin: 0 0 12px;
 	font-size: 13px;
 	line-height: 1.6;
@@ -203,6 +210,11 @@ summary {
 	.export-options {
 		grid-template-columns: 1fr;
 	}
+	.dialog-heading button {
+		color: var(--brand-text);
+		background: var(--tint);
+		border-color: var(--line);
+	}
 	.dialog-heading h2 {
 		font-size: 18px;
 	}
@@ -228,6 +240,10 @@ summary {
 	}
 }
 
+.setting-group .radio-group label {
+	flex: 1 1 auto;
+	justify-content: center;
+}
 .setting-group {
 	padding: 10px 0;
 	border-bottom: 1px solid var(--line);
@@ -276,9 +292,16 @@ summary {
 		margin-bottom: 14px;
 	}
 	/* Let the last rows scroll clear of Moblin's lower-right expand button. */
-	#settings-dialog .dialog-body {
+	.dialog-body {
 		padding-bottom: 60px;
 	}
+	#export-status {
+		position: static;
+	}
+	.dialog-actions {
+		justify-content: flex-start;
+	}
+
 	#settings-dialog .setting-row {
 		min-height: 46px;
 		padding: 1px 0;

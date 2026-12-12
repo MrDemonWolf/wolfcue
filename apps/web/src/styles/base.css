@@ -172,7 +172,7 @@ h2 {
 .wordmark {
 	font-size: 23px;
 	font-weight: 750;
-	letter-spacing: -0.055em;
+	letter-spacing: -0.04em;
 	text-decoration: none;
 	color: var(--text);
 	display: inline-flex;
@@ -181,12 +181,44 @@ h2 {
 }
 .not-found {
 	max-width: 640px;
-	padding: 48px 24px;
-	margin: 10vh auto;
+	padding: 24px;
+	margin: 6vh auto;
 	line-height: 1.7;
 }
 .not-found h1 {
 	margin-top: 32px;
+}
+.not-found nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 20px;
+}
+.not-found nav a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+.not-found .primary {
+	padding: 6px 14px;
+	border-radius: 9px;
+	text-decoration: none;
+	font-weight: 600;
+}
+@media (max-height: 450px), (max-width: 300px) {
+	.not-found {
+		padding: 10px 14px;
+		margin: 0 auto;
+		line-height: 1.35;
+	}
+	.not-found h1 {
+		margin: 6px 0;
+		font-size: 20px;
+	}
+	.not-found p {
+		margin-bottom: 4px;
+		font-size: 14px;
+	}
 }
 .noscript {
 	padding: 20px;
@@ -219,7 +251,8 @@ h2 {
 }
 .radio-group label:has(input:checked) {
 	border-color: var(--brand-text);
-	background: var(--bg);
+	background: var(--tint);
+	color: var(--brand-text);
 }
 
 .masthead {

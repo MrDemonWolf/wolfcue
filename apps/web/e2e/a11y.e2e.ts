@@ -103,3 +103,14 @@ test("focus that moves with no recent tap shows its ring", async ({ page }) => {
 			.evaluate((el) => getComputedStyle(el).outlineStyle),
 	).toBe("solid");
 });
+
+test("keyboard shortcut skips the editor toolbar without changing the script", async ({
+	page,
+}) => {
+	await page.goto("./");
+	await page.locator(".skip-script").focus();
+	await page.keyboard.press("Enter");
+	await expect(page.locator("#script")).toBeFocused();
+	await expect(page.locator("#script")).toHaveValue("");
+	await expect(page.locator("#start-reading")).toBeDisabled();
+});
